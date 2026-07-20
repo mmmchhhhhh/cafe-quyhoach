@@ -1,0 +1,323 @@
+/* ============================================================
+   CAFE QUY HOẠCH — BẢNG ĐỊNH KIỂU CHÍNH
+   ------------------------------------------------------------
+   Tông màu: be nâu ấm + chữ gold, phong cách sang trọng.
+   MUỐN ĐỔI MÀU TOÀN TRANG? Chỉ cần sửa các biến trong :root
+   bên dưới, mọi thành phần sẽ tự đổi theo.
+   ============================================================ */
+
+:root{
+  /* --- Nền và giấy --- */
+  --cream:#F6F0E4;         /* nền chính - be sữa */
+  --cream-2:#EBE0CC;       /* be đậm hơn, dùng cho khối xen kẽ */
+  --card:#FFFCF5;          /* nền thẻ, khung công cụ */
+
+  /* --- Chữ --- */
+  --espresso:#241A11;      /* chữ chính - nâu rất đậm */
+  --coffee:#4A3524;        /* chữ phụ đậm */
+  --taupe:#6B5540;         /* chữ mô tả */
+
+  /* --- Vàng gold --- */
+  --gold:#A8801A;          /* vàng chuẩn - viền, gạch chân */
+  --gold-lt:#E8C563;       /* vàng sáng - điểm nhấn */
+  --gold-dk:#6E5006;       /* vàng tối - dùng cho CHỮ NHỎ để luôn đọc rõ */
+
+  /* --- Đường viền --- */
+  --line:#D2C2A6;
+  --line-2:#BFA97F;
+
+  --ink-black:#12100D;     /* nền tròn của logo */
+  --radius:16px;
+  --shadow:0 12px 36px rgba(36,26,17,.14);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:500;
+  background:var(--cream);
+  color:var(--espresso);
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  /* Hai vệt sáng mờ tạo chiều sâu cho nền */
+  background-image:
+    radial-gradient(circle at 10% 6%,  rgba(168,128,26,.10), transparent 40%),
+    radial-gradient(circle at 90% 94%, rgba(107,85,64,.12), transparent 44%);
+  background-attachment:fixed;
+}
+
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.2;color:var(--espresso)}
+a{color:var(--gold-dk)}
+.container{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* Chữ vàng ánh kim — CHỈ dùng cho chữ lớn để đảm bảo dễ đọc */
+.gold-text{
+  background:linear-gradient(100deg,#6E5006 0%,#B8912F 30%,#EBCF7E 50%,#B8912F 70%,#6E5006 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:var(--gold-dk);
+}
+/* Chữ vàng đặc — dùng cho chữ nhỏ, nhãn, số thứ tự */
+.gold-solid{color:var(--gold-dk);font-weight:700}
+
+/* Đường kẻ trang trí đầu mỗi mục */
+.rule{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.rule::before{content:'';width:38px;height:2px;background:var(--gold)}
+.rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+
+
+/* ============================================================
+   LOGO — khung tròn đen bao quanh ảnh logo
+   ============================================================ */
+.badge{
+  background:var(--ink-black);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(18,16,13,.36);
+  border:2px solid rgba(232,197,99,.4);
+  overflow:hidden;
+}
+.badge img{display:block;width:100%;height:100%;object-fit:contain}
+
+
+/* ============================================================
+   HEADER — thanh điều hướng dính trên cùng
+   ============================================================ */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,240,228,.97);backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--gold);
+}
+.header-inner{display:flex;align-items:center;gap:14px;padding:10px 22px;max-width:1120px;margin:0 auto}
+.header-inner .badge{width:54px;height:54px;flex:0 0 auto}
+.brand b{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:800;display:block;line-height:1.2;letter-spacing:.045em}
+.brand span{font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:24px;flex-wrap:wrap}
+nav a{
+  font-size:.81rem;font-weight:600;letter-spacing:.05em;text-decoration:none;
+  color:var(--coffee);padding:6px 0;border-bottom:2px solid transparent;transition:.2s;
+}
+nav a:hover{color:var(--gold-dk);border-color:var(--gold)}
+@media(max-width:900px){nav{display:none}}
+
+
+/* ============================================================
+   HERO — khối mở đầu trang
+   ============================================================ */
+.hero{padding:74px 0 58px}
+.hero-grid{display:grid;grid-template-columns:1.32fr 1fr;gap:44px;align-items:center}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .rule{justify-content:center}
+}
+.eyebrow{
+  display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.26em;
+  text-transform:uppercase;color:#5A3F04;border:1.5px solid var(--gold);
+  padding:7px 18px;border-radius:999px;margin-bottom:22px;background:rgba(232,197,99,.22);
+}
+.hero h1{font-size:clamp(2.05rem,4.9vw,3.4rem);font-weight:800;margin-bottom:18px}
+.hero p{color:var(--coffee);max-width:57ch;margin-bottom:30px;font-size:.96rem;font-weight:500}
+@media(max-width:900px){.hero p{margin-left:auto;margin-right:auto}}
+
+/* Nút bấm dùng chung toàn trang */
+.btn{
+  display:inline-block;padding:15px 32px;border-radius:6px;font-weight:700;font-size:.82rem;
+  letter-spacing:.11em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  transition:.25s;font-family:'Montserrat',sans-serif;border:2px solid var(--gold-dk);
+}
+.btn-primary{
+  background:linear-gradient(120deg,#6E5006,#C4A03A 48%,#6E5006);color:#FFF8E3;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 10px 26px rgba(110,80,6,.34);
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#5A3F04}
+.btn-ghost:hover{background:rgba(232,197,99,.28);transform:translateY(-2px)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero-cta{justify-content:center}}
+
+.hero-badge{display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero-badge .badge{width:min(300px,72vw);height:min(300px,72vw);animation:sealIn .9s ease both}
+.motto-line{font-family:'Playfair Display',serif;font-weight:800;letter-spacing:.18em;font-size:.98rem;text-align:center}
+@keyframes sealIn{from{transform:scale(.87);opacity:0}to{transform:scale(1);opacity:1}}
+/* Tôn trọng người dùng tắt hiệu ứng chuyển động */
+@media (prefers-reduced-motion:reduce){.hero-badge .badge{animation:none}}
+
+
+/* ============================================================
+   CÁC MỤC NỘI DUNG
+   ============================================================ */
+section{padding:62px 0}
+.alt{background:linear-gradient(180deg,rgba(235,224,204,.9),rgba(246,240,228,0))}
+.section-head{margin-bottom:36px;max-width:66ch}
+.section-head .tag{font-size:.68rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.65rem,3.3vw,2.35rem);font-weight:800;margin-top:8px}
+.section-head p{color:var(--coffee);margin-top:12px;font-size:.9rem;font-weight:500}
+
+
+/* ============================================================
+   DỊCH VỤ — lưới 9 thẻ
+   ============================================================ */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.svc{
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;position:relative;overflow:hidden;transition:.28s;
+  box-shadow:0 3px 14px rgba(36,26,17,.07);
+}
+/* Vạch vàng trên đầu mỗi thẻ */
+.svc::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#6E5006,#E8C563,#6E5006);
+}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line-2)}
+.svc .num{font-family:'Playfair Display',serif;font-size:.85rem;font-weight:800;letter-spacing:.18em;margin-bottom:12px;display:block}
+.svc h3{font-size:1.1rem;font-weight:700;margin-bottom:9px}
+.svc p{font-size:.845rem;color:var(--taupe);line-height:1.72;font-weight:500}
+.svc button{
+  margin-top:16px;background:none;border:none;color:var(--gold-dk);font-weight:700;
+  font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;
+  font-family:'Montserrat',sans-serif;padding:0;
+}
+.svc button:hover{color:var(--espresso)}
+
+
+/* ============================================================
+   CÔNG CỤ TÍNH TOÁN (lãi vay & đền bù GPMB)
+   ============================================================ */
+.tool-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px;margin-bottom:22px}
+label{font-size:.76rem;font-weight:700;letter-spacing:.03em;color:var(--coffee);display:block;margin-bottom:6px}
+input[type=number],input[type=text],select,textarea{
+  width:100%;padding:12px 13px;border:1.5px solid var(--line-2);border-radius:7px;
+  font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:600;
+  background:#FFFDF7;color:var(--espresso);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-dk);box-shadow:0 0 0 3px rgba(232,197,99,.4)}
+.hint{font-size:.71rem;color:var(--taupe);margin-top:4px;font-weight:500}
+.sub-h{font-family:'Playfair Display',serif;font-size:1.06rem;font-weight:800;margin:22px 0 14px}
+
+/* Khung kết quả */
+.result-box{
+  background:linear-gradient(160deg,rgba(232,197,99,.26),rgba(235,224,204,.75));
+  border:2px solid var(--gold);border-radius:12px;padding:22px;margin-top:10px;
+}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(110,80,6,.35);font-size:.875rem;font-weight:600}
+.result-row:last-child{border-bottom:none}
+.result-row.total{font-family:'Playfair Display',serif;font-weight:800;font-size:1.15rem;border-top:2px solid var(--gold-dk);margin-top:8px;padding-top:14px}
+.result-row .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.check-ok{color:#2F5D2A;font-size:.78rem;font-weight:700;margin-top:10px}
+
+/* Bảng kê trả nợ từng tháng */
+details.sched{margin-top:18px}
+details.sched summary{cursor:pointer;font-weight:700;color:var(--gold-dk);font-size:.84rem;letter-spacing:.04em}
+.sched-wrap{overflow-x:auto;margin-top:12px;max-height:340px;overflow-y:auto;border:1.5px solid var(--line-2);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.78rem;background:var(--card)}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+th{background:var(--espresso);color:#F3D98F;position:sticky;top:0;font-weight:700;letter-spacing:.05em}
+th:first-child,td:first-child{text-align:center}
+
+/* Khung ghi chú vàng */
+.note{
+  font-size:.79rem;color:var(--coffee);margin-top:16px;padding:15px 17px;
+  background:rgba(232,197,99,.24);border-left:4px solid var(--gold-dk);
+  border-radius:0 8px 8px 0;line-height:1.76;font-weight:500;
+}
+
+
+/* ============================================================
+   AI CHAT GIA AN — khung trò chuyện
+   ============================================================ */
+.gia-an-wrap{background:var(--espresso);border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 54px rgba(36,26,17,.36);border:2px solid var(--gold)}
+.ga-head{display:flex;align-items:center;gap:13px;padding:16px 22px;background:linear-gradient(90deg,rgba(232,197,99,.22),rgba(232,197,99,.05));border-bottom:1px solid rgba(232,197,99,.35)}
+.ga-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,#F0D98A,#A8801A);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:800;color:#241A11;font-size:1.08rem;flex:0 0 auto;
+}
+.ga-head b{color:#FCF6E8;font-size:1.05rem;display:block;font-family:'Playfair Display',serif;letter-spacing:.05em}
+.ga-head span{color:rgba(252,246,232,.78);font-size:.72rem;letter-spacing:.03em;font-weight:500}
+.ga-status{margin-left:auto;font-size:.68rem;color:#F0D98A;display:flex;align-items:center;gap:6px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.ga-status::before{content:'';width:8px;height:8px;border-radius:50%;background:#7BD87B;box-shadow:0 0 8px #7BD87B}
+
+.ga-messages{height:460px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:#FBF6EC}
+.msg{max-width:85%;padding:13px 17px;border-radius:14px;font-size:.875rem;white-space:pre-wrap;word-break:break-word;line-height:1.75;font-weight:500}
+.msg.ga{background:var(--card);border:1.5px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;color:var(--espresso);box-shadow:0 2px 8px rgba(36,26,17,.07)}
+.msg.user{background:linear-gradient(125deg,#4A3524,#241A11);color:#FBF3E2;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.typing{color:var(--taupe);font-style:italic;background:var(--card);border:1.5px dashed var(--line-2)}
+.msg b{font-weight:800;color:var(--gold-dk)}
+.msg.user b{color:#F0D98A}
+
+.ga-input{display:flex;gap:11px;padding:15px 18px;background:var(--card);border-top:1.5px solid var(--line)}
+.ga-input textarea{flex:1;resize:none;height:52px;border-radius:9px;font-weight:500}
+.ga-input button{
+  padding:0 28px;border-radius:8px;border:none;
+  background:linear-gradient(120deg,#6E5006,#C4A03A 48%,#6E5006);color:#FFF8E3;
+  font-weight:700;cursor:pointer;font-family:'Montserrat',sans-serif;
+  font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.3);
+}
+.ga-input button:disabled{opacity:.5;cursor:not-allowed}
+
+/* Nút gợi ý chủ đề nhanh */
+.ga-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px;background:var(--card)}
+.ga-actions button{
+  font-size:.74rem;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line-2);
+  background:rgba(232,197,99,.18);color:var(--coffee);font-weight:600;cursor:pointer;
+  font-family:'Montserrat',sans-serif;transition:.2s;
+}
+.ga-actions button:hover{background:var(--espresso);color:#F0D98A;border-color:var(--espresso)}
+
+
+/* ============================================================
+   LIÊN HỆ & CHÂN TRANG
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.contact-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center;transition:.25s;box-shadow:0 3px 14px rgba(36,26,17,.07)}
+.contact-card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.contact-card .big{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800;margin:6px 0}
+.contact-card p{font-size:.78rem;color:var(--taupe);letter-spacing:.04em;font-weight:600}
+.contact-card a{text-decoration:none}
+
+footer{background:var(--espresso);color:rgba(251,243,226,.86);padding:38px 0;margin-top:44px;font-size:.82rem;border-top:3px solid var(--gold);font-weight:500}
+.footer-inner{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer b{font-family:'Playfair Display',serif;font-size:1.08rem;letter-spacing:.06em}
+/* Chữ vàng trên nền tối cần sáng hơn để đọc rõ */
+footer .gold-text{background:linear-gradient(100deg,#C4A03A,#F5E3A8 50%,#C4A03A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.motto{font-weight:800;letter-spacing:.22em;font-size:.72rem;text-transform:uppercase}
+.admin-link{background:none;border:none;color:rgba(251,243,226,.6);font-size:.72rem;cursor:pointer;font-family:'Montserrat',sans-serif;text-decoration:underline;letter-spacing:.04em;font-weight:500}
+
+
+/* ============================================================
+   NÚT CHAT NỔI (góc phải dưới)
+   ============================================================ */
+#chatFab{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  background:linear-gradient(120deg,#6E5006,#C4A03A 48%,#6E5006);color:#FFF8E3;
+  border:2px solid #F0D98A;border-radius:999px;padding:15px 25px;
+  font-weight:700;font-family:'Montserrat',sans-serif;font-size:.79rem;letter-spacing:.07em;
+  cursor:pointer;box-shadow:0 12px 32px rgba(110,80,6,.46);transition:.25s;
+  text-shadow:0 1px 2px rgba(0,0,0,.3);
+}
+#chatFab:hover{transform:translateY(-3px)}
+
+/* Viền khi dùng bàn phím Tab — hỗ trợ tiếp cận */
+:focus-visible{outline:3px solid var(--gold-dk);outline-offset:3px}
+
+
+/* ============================================================
+   HỘP BÁO CÁO CUỐI NGÀY (chỉ chủ quán thấy)
+   ============================================================ */
+.modal-back{position:fixed;inset:0;background:rgba(18,16,13,.7);z-index:100;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.modal-back.show{display:flex}
+.modal{background:var(--card);border-radius:18px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:30px;box-shadow:0 26px 74px rgba(18,16,13,.5);border:2px solid var(--gold)}
+.modal h3{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+.modal .sub{color:var(--taupe);font-size:.79rem;margin-bottom:20px;font-weight:500}
+.stat-row{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.stat{flex:1;min-width:125px;background:linear-gradient(160deg,rgba(232,197,99,.3),rgba(235,224,204,.7));border:2px solid var(--gold);border-radius:12px;padding:16px;text-align:center}
+.stat .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800}
+.stat .lbl{font-size:.71rem;color:var(--coffee);letter-spacing:.04em;font-weight:600}
+.report-text{background:#FBF6EC;border:1.5px solid var(--line-2);border-radius:10px;padding:18px;white-space:pre-wrap;font-size:.82rem;max-height:330px;overflow-y:auto;margin-bottom:16px;line-height:1.78;color:var(--espresso);font-weight:500}
+.modal-btns{display:flex;gap:10px;flex-wrap:wrap}
+.modal-btns button{flex:1;min-width:135px;padding:13px;border-radius:8px;font-weight:700;font-family:'Montserrat',sans-serif;cursor:pointer;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;border:2px solid var(--gold-dk)}
+.mb-primary{background:linear-gradient(120deg,#6E5006,#C4A03A 48%,#6E5006);color:#FFF8E3}
+.mb-ghost{background:transparent;color:var(--gold-dk)}
+.mb-close{background:transparent;color:var(--taupe);border-color:var(--line-2)}
