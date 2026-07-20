@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Quy Hoạch — Minh Bạch · Uy Tín · An Tâm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F0E4;
+  --cream-2:#EBE0CC;
+  --card:#FFFCF5;
+  --espresso:#241A11;      /* chữ chính - nâu rất đậm */
+  --coffee:#4A3524;        /* chữ phụ đậm */
+  --taupe:#6B5540;         /* chữ mô tả - đã tăng độ đậm */
+  --gold:#A8801A;
+  --gold-lt:#E8C563;
+  --gold-dk:#6E5006;       /* gold đủ tối để đọc trên nền be */
+  --line:#D2C2A6;
+  --line-2:#BFA97F;
+  --ink-black:#12100D;
+  --radius:16px;
+  --shadow:0 12px 36px rgba(36,26,17,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:500;
+  background:var(--cream);
+  color:var(--espresso);
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(168,128,26,.10), transparent 40%),
+    radial-gradient(circle at 90% 94%, rgba(107,85,64,.12), transparent 44%);
+  background-attachment:fixed;
+}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.2;color:var(--espresso)}
+a{color:var(--gold-dk)}
+.container{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* gold gradient chỉ dùng cho chữ lớn để luôn đọc rõ */
+.gold-text{
+  background:linear-gradient(100deg,#6E5006 0%,#B8912F 30%,#EBCF7E 50%,#B8912F 70%,#6E5006 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold-dk);
+}
+.gold-solid{color:var(--gold-dk);font-weight:700}
+.rule{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.rule::before{content:'';width:38px;height:2px;background:var(--gold)}
+.rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+
+.badge{background:var(--ink-black);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(18,16,13,.36);border:2px solid rgba(232,197,99,.4)}
+.badge svg{display:block}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:rgba(246,240,228,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold)}
+.header-inner{display:flex;align-items:center;gap:14px;padding:10px 22px;max-width:1120px;margin:0 auto}
+.header-inner .badge{width:54px;height:54px;flex:0 0 auto}
+.header-inner .badge svg{width:44px;height:44px}
+.brand b{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:800;display:block;line-height:1.2;letter-spacing:.045em}
+.brand span{font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:24px;flex-wrap:wrap}
+nav a{font-size:.81rem;font-weight:600;letter-spacing:.05em;text-decoration:none;color:var(--coffee);padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover{color:var(--gold-dk);border-color:var(--gold)}
+@media(max-width:900px){nav{display:none}}
+
+/* HERO */
+.hero{padding:74px 0 58px}
+.hero-grid{display:grid;grid-template-columns:1.32fr 1fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:center}.rule{justify-content:center}}
+.eyebrow{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#5A3F04;border:1.5px solid var(--gold);padding:7px 18px;border-radius:999px;margin-bottom:22px;background:rgba(232,197,99,.22)}
+.hero h1{font-size:clamp(2.05rem,4.9vw,3.4rem);font-weight:800;margin-bottom:18px}
+.hero p{color:var(--coffee);max-width:57ch;margin-bottom:30px;font-size:.96rem;font-weight:500}
+@media(max-width:900px){.hero p{margin-left:auto;margin-right:auto}}
+.btn{display:inline-block;padding:15px 32px;border-radius:6px;font-weight:700;font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.25s;font-family:'Montserrat',sans-serif;border:2px solid var(--gold-dk)}
+.btn-primary{background:linear-gradient(120deg,#6E5006,#C4A03A 48%,#6E5006);color:#FFF8E3;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 10px 26px rgba(110,80,6,.34)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#5A3F04}
+.btn-ghost:hover{background:rgba(232,197,99,.28);transform:translateY(-2px)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero-cta{justify-content:center}}
+.hero-badge{display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero-badge .badge{width:min(300px,72vw);height:min(300px,72vw);animation:sealIn .9s ease both}
+.hero-badge .badge svg{width:82%;height:82%}
+.motto-line{font-family:'Playfair Display',serif;font-weight:800;letter-spacing:.18em;font-size:.98rem;text-align:center}
+@keyframes sealIn{from{transform:scale(.87);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero-badge .badge{animation:none}}
+
+/* SECTIONS */
+section{padding:62px 0}
+.alt{background:linear-gradient(180deg,rgba(235,224,204,.9),rgba(246,240,228,0))}
+.section-head{margin-bottom:36px;max-width:66ch}
+.section-head .tag{font-size:.68rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.65rem,3.3vw,2.35rem);font-weight:800;margin-top:8px}
+.section-head p{color:var(--coffee);margin-top:12px;font-size:.9rem;font-weight:500}
+
+/* DỊCH VỤ */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.svc{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:26px 24px;position:relative;overflow:hidden;transition:.28s;box-shadow:0 3px 14px rgba(36,26,17,.07)}
+.svc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6E5006,#E8C563,#6E5006)}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line-2)}
+.svc .num{font-family:'Playfair Display',serif;font-size:.85rem;font-weight:800;letter-spacing:.18em;margin-bottom:12px;display:block}
+.svc h3{font-size:1.1rem;font-weight:700;margin-bottom:9px}
+.svc p{font-size:.845rem;color:var(--taupe);line-height:1.72;font-weight:500}
+.svc button{margin-top:16px;background:none;border:none;color:var(--gold-dk);font-weight:700;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;padding:0}
+.svc button:hover{color:var(--espresso)}
+
+/* TOOLS */
+.tool-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px;margin-bottom:22px}
+label{font-size:.76rem;font-weight:700;letter-spacing:.03em;color:var(--coffee);display:block;margin-bottom:6px}
+input[type=number],input[type=text],select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line-2);border-radius:7px;font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:600;background:#FFFDF7;color:var(--espresso)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-dk);box-shadow:0 0 0 3px rgba(232,197,99,.4)}
+.hint{font-size:.71rem;color:var(--taupe);margin-top:4px;font-weight:500}
+.sub-h{font-family:'Playfair Display',serif;font-size:1.06rem;font-weight:800;margin:22px 0 14px}
+.result-box{background:linear-gradient(160deg,rgba(232,197,99,.26),rgba(235,224,204,.75));border:2px solid var(--gold);border-radius:12px;padding:22px;margin-top:10px}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(110,80,6,.35);font-size:.875rem;font-weight:600}
+.result-row:last-child{border-bottom:none}
+.result-row.total{font-family:'Playfair Display',serif;font-weight:800;font-size:1.15rem;border-top:2px solid var(--gold-dk);margin-top:8px;padding-top:14px}
+.result-row .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.check-ok{color:#2F5D2A;font-size:.78rem;font-weight:700;margin-top:10px}
+details.sched{margin-top:18px}
+details.sched summary{cursor:pointer;font-weight:700;color:var(--gold-dk);font-size:.84rem;letter-spacing:.04em}
+.sched-wrap{overflow-x:auto;margin-top:12px;max-height:340px;overflow-y:auto;border:1.5px solid var(--line-2);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.78rem;background:var(--card)}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+th{background:var(--espresso);color:#F3D98F;position:sticky;top:0;font-weight:700;letter-spacing:.05em}
+th:first-child,td:first-child{text-align:center}
+.note{font-size:.79rem;color:var(--coffee);margin-top:16px;padding:15px 17px;background:rgba(232,197,99,.24);border-left:4px solid var(--gold-dk);border-radius:0 8px 8px 0;line-height:1.76;font-weight:500}
+
+/* GIA AN */
+.gia-an-wrap{background:var(--espresso);border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 54px rgba(36,26,17,.36);border:2px solid var(--gold)}
+.ga-head{display:flex;align-items:center;gap:13px;padding:16px 22px;background:linear-gradient(90deg,rgba(232,197,99,.22),rgba(232,197,99,.05));border-bottom:1px solid rgba(232,197,99,.35)}
+.ga-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#F0D98A,#A8801A);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;color:#241A11;font-size:1.08rem;flex:0 0 auto}
+.ga-head b{color:#FCF6E8;font-size:1.05rem;display:block;font-family:'Playfair Display',serif;letter-spacing:.05em}
+.ga-head span{color:rgba(252,246,232,.78);font-size:.72rem;letter-spacing:.03em;font-weight:500}
+.ga-status{margin-left:auto;font-size:.68rem;color:#F0D98A;display:flex;align-items:center;gap:6px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.ga-status::before{content:'';width:8px;height:8px;border-radius:50%;background:#7BD87B;box-shadow:0 0 8px #7BD87B}
+.ga-messages{height:460px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:#FBF6EC}
+.msg{max-width:85%;padding:13px 17px;border-radius:14px;font-size:.875rem;white-space:pre-wrap;word-break:break-word;line-height:1.75;font-weight:500}
+.msg.ga{background:var(--card);border:1.5px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;color:var(--espresso);box-shadow:0 2px 8px rgba(36,26,17,.07)}
+.msg.user{background:linear-gradient(125deg,#4A3524,#241A11);color:#FBF3E2;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.typing{color:var(--taupe);font-style:italic;background:var(--card);border:1.5px dashed var(--line-2)}
+.msg b{font-weight:800;color:var(--gold-dk)}
+.msg.user b{color:#F0D98A}
+.ga-input{display:flex;gap:11px;padding:15px 18px;background:var(--card);border-top:1.5px solid var(--line)}
+.ga-input textarea{flex:1;resize:none;height:52px;border-radius:9px;font-weight:500}
+.ga-input button{padding:0 28px;border-radius:8px;border:none;background:linear-gradient(120deg,#6E5006,#C4A03A 48%,#6E5006);color:#FFF8E3;font-weight:700;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.ga-input button:disabled{opacity:.5;cursor:not-allowed}
+.ga-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px;background:var(--card)}
+.ga-actions button{font-size:.74rem;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line-2);background:rgba(232,197,99,.18);color:var(--coffee);font-weight:600;cursor:pointer;font-family:'Montserrat',sans-serif;transition:.2s}
+.ga-actions button:hover{background:var(--espresso);color:#F0D98A;border-color:var(--espresso)}
+
+/* LIÊN HỆ / FOOTER */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.contact-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center;transition:.25s;box-shadow:0 3px 14px rgba(36,26,17,.07)}
+.contact-card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.contact-card .big{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800;margin:6px 0}
+.contact-card p{font-size:.78rem;color:var(--taupe);letter-spacing:.04em;font-weight:600}
+.contact-card a{text-decoration:none}
+footer{background:var(--espresso);color:rgba(251,243,226,.86);padding:38px 0;margin-top:44px;font-size:.82rem;border-top:3px solid var(--gold);font-weight:500}
+.footer-inner{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer b{font-family:'Playfair Display',serif;font-size:1.08rem;letter-spacing:.06em}
+footer .gold-text{background:linear-gradient(100deg,#C4A03A,#F5E3A8 50%,#C4A03A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.motto{font-weight:800;letter-spacing:.22em;font-size:.72rem;text-transform:uppercase}
+.admin-link{background:none;border:none;color:rgba(251,243,226,.6);font-size:.72rem;cursor:pointer;font-family:'Montserrat',sans-serif;text-decoration:underline;letter-spacing:.04em;font-weight:500}
+
+#chatFab{position:fixed;right:20px;bottom:20px;z-index:60;background:linear-gradient(120deg,#6E5006,#C4A03A 48%,#6E5006);color:#FFF8E3;border:2px solid #F0D98A;border-radius:999px;padding:15px 25px;font-weight:700;font-family:'Montserrat',sans-serif;font-size:.79rem;letter-spacing:.07em;cursor:pointer;box-shadow:0 12px 32px rgba(110,80,6,.46);transition:.25s;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+#chatFab:hover{transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--gold-dk);outline-offset:3px}
+
+/* MODAL */
+.modal-back{position:fixed;inset:0;background:rgba(18,16,13,.7);z-index:100;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.modal-back.show{display:flex}
+.modal{background:var(--card);border-radius:18px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:30px;box-shadow:0 26px 74px rgba(18,16,13,.5);border:2px solid var(--gold)}
+.modal h3{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+.modal .sub{color:var(--taupe);font-size:.79rem;margin-bottom:20px;font-weight:500}
+.stat-row{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.stat{flex:1;min-width:125px;background:linear-gradient(160deg,rgba(232,197,99,.3),rgba(235,224,204,.7));border:2px solid var(--gold);border-radius:12px;padding:16px;text-align:center}
+.stat .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800}
+.stat .lbl{font-size:.71rem;color:var(--coffee);letter-spacing:.04em;font-weight:600}
+.report-text{background:#FBF6EC;border:1.5px solid var(--line-2);border-radius:10px;padding:18px;white-space:pre-wrap;font-size:.82rem;max-height:330px;overflow-y:auto;margin-bottom:16px;line-height:1.78;color:var(--espresso);font-weight:500}
+.modal-btns{display:flex;gap:10px;flex-wrap:wrap}
+.modal-btns button{flex:1;min-width:135px;padding:13px;border-radius:8px;font-weight:700;font-family:'Montserrat',sans-serif;cursor:pointer;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;border:2px solid var(--gold-dk)}
+.mb-primary{background:linear-gradient(120deg,#6E5006,#C4A03A 48%,#6E5006);color:#FFF8E3}
+.mb-ghost{background:transparent;color:var(--gold-dk)}
+.mb-close{background:transparent;color:var(--taupe);border-color:var(--line-2)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="cqhGold" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#F7E48A"/><stop offset="0.45" stop-color="#D9B23A"/><stop offset="1" stop-color="#A6791C"/>
+    </linearGradient>
+    <symbol id="cqhLogo" viewBox="0 0 220 190">
+      <path d="M46 168 A90 90 0 1 1 174 168" fill="none" stroke="url(#cqhGold)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M74 135 V80 L96 71 V135 Z" fill="url(#cqhGold)"/>
+      <path d="M124 135 V86 L146 79 V135 Z" fill="url(#cqhGold)"/>
+      <path d="M94 135 V54 L110 39 L126 61 V135 Z" fill="url(#cqhGold)"/>
+      <g stroke="#12100D" stroke-width="1.7" opacity=".85" fill="none" stroke-linecap="round">
+        <path d="M102 60 V132 M110 50 V132 M118 66 V132"/>
+        <path d="M97 74 H123 M97 86 H123 M97 98 H123 M97 110 H123 M97 122 H123"/>
+        <path d="M81 86 V132 M89 82 V132"/>
+        <path d="M77 96 H95 M77 108 H95 M77 120 H95"/>
+        <path d="M133 96 V132"/><path d="M126 100 H144 M126 112 H144 M126 124 H144"/>
+      </g>
+      <path d="M42 170 H180" stroke="url(#cqhGold)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="62" y="122" width="7" height="26" rx="1.5" fill="url(#cqhGold)"/>
+      <path d="M42 170 L86 124 L130 170" fill="none" stroke="url(#cqhGold)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M100 170 L142 122 L182 170" fill="none" stroke="url(#cqhGold)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+      <g><rect x="70" y="150" width="19" height="19" rx="2" fill="url(#cqhGold)"/><rect x="78.5" y="151" width="2" height="17" fill="#12100D"/><rect x="71" y="158.5" width="17" height="2" fill="#12100D"/></g>
+      <g><rect x="123" y="138" width="18" height="18" rx="2" fill="url(#cqhGold)"/><rect x="131" y="139" width="2" height="16" fill="#12100D"/><rect x="124" y="146" width="16" height="2" fill="#12100D"/></g>
+      <rect x="171" y="150" width="6" height="20" rx="2" fill="url(#cqhGold)"/>
+      <g fill="url(#cqhGold)"><circle cx="174" cy="134" r="13"/><circle cx="164" cy="143" r="10"/><circle cx="184" cy="143" r="10"/><circle cx="174" cy="147" r="11"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="header-inner">
+    <span class="badge"><svg><use href="#cqhLogo"/></svg></span>
+    <div class="brand">
+      <b>CAFE QUY HOẠCH</b>
+      <span class="gold-solid">Minh Bạch · Uy Tín · An Tâm</span>
+    </div>
+    <nav aria-label="Điều hướng chính">
+      <a href="#dich-vu">Dịch vụ</a><a href="#tinh-lai">Tính lãi vay</a><a href="#gpmb">Ước tính GPMB</a><a href="#gia-an">Gia An</a><a href="#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Tư vấn miễn phí 100%</span>
+      <h1>Đất đai, quy hoạch, đền bù —<br><span class="gold-text">minh bạch từng con số.</span></h1>
+      <p>Ngồi xuống với một ly cà phê, đứng dậy với câu trả lời rõ ràng. Từ kiểm tra quy hoạch, tư vấn luật sư, công chứng sang tên sổ đỏ, đến kết nối mua bán và thiết kế xây dựng — mỗi việc có một chuyên gia đứng sau. Trợ lý <b>Gia An</b> đồng hành cùng bạn 24/7.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#gia-an">Trò chuyện với Gia An</a>
+        <a class="btn btn-ghost" href="https://zalo.me/0962145185" target="_blank" rel="noopener">Zalo 0962 145 185</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="badge"><svg><use href="#cqhLogo"/></svg></span>
+      <div class="motto-line gold-text">MINH BẠCH · UY TÍN · AN TÂM</div>
+    </div>
+  </div>
+</section>
+
+<section id="dich-vu" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <div class="rule"></div>
+      <span class="tag gold-solid">Dịch vụ tại quán</span>
+      <h2>Trọn vẹn một hành trình nhà đất</h2>
+      <p>Từ lúc bạn còn đang cân nhắc đến khi cầm sổ đỏ đứng tên mình — mỗi bước đều có chuyên gia phụ trách riêng. Gia An lắng nghe rồi phân luồng đến đúng người.</p>
+    </div>
+    <div class="services">
+      <div class="svc"><span class="num gold-solid">01</span><h3>Check quy hoạch</h3><p>Tra cứu thửa đất có dính quy hoạch đường, cây xanh, dự án hay chỉ giới nào không. Xem đúng bản đồ quy hoạch được duyệt trước khi bạn đặt cọc — tránh mua phải đất "dính đỏ".</p><button onclick="openGiaAn('Tôi muốn kiểm tra xem thửa đất của tôi có dính quy hoạch không')">Hỏi Gia An →</button></div>
+      <div class="svc"><span class="num gold-solid">02</span><h3>Tư vấn Luật sư</h3><p>Luật sư đồng hành khi có tranh chấp đất đai, thừa kế, hợp đồng đặt cọc, khiếu nại quyết định thu hồi. Soạn đơn, đại diện làm việc với cơ quan nhà nước và tại tòa.</p><button onclick="openGiaAn('Tôi cần tư vấn luật sư về vấn đề đất đai')">Hỏi Gia An →</button></div>
+      <div class="svc"><span class="num gold-solid">03</span><h3>Công chứng · Sang tên sổ đỏ</h3><p>Hỗ trợ trọn gói hợp đồng công chứng mua bán, tặng cho, thừa kế; kê khai thuế, lệ phí trước bạ và sang tên tại Văn phòng đăng ký đất đai. Báo rõ chi phí, thời gian từng bước.</p><button onclick="openGiaAn('Tôi muốn công chứng và sang tên sổ đỏ')">Hỏi Gia An →</button></div>
+      <div class="svc"><span class="num gold-solid">04</span><h3>Kết nối mua bán</h3><p>Kết nối trực tiếp người mua và người bán trong mạng lưới của quán — nhà đất đã được kiểm tra quy hoạch, pháp lý rõ ràng. Thương lượng minh bạch, không thổi giá.</p><button onclick="openGiaAn('Tôi muốn được kết nối mua bán nhà đất')">Hỏi Gia An →</button></div>
+      <div class="svc"><span class="num gold-solid">05</span><h3>Đền bù GPMB</h3><p>Ước tính đền bù theo hệ số K, bảng giá đất, công trình trên đất, tái định cư &amp; tạm cư. Bám sát phương án được duyệt của từng dự án, không nói chung chung.</p><button onclick="openGiaAn('Nhà tôi nằm trong diện giải phóng mặt bằng, tôi muốn hỏi về tiền đền bù')">Hỏi Gia An →</button></div>
+      <div class="svc"><span class="num gold-solid">06</span><h3>Mua · Bán · Đầu tư BĐS</h3><p>Tư vấn theo vị trí, ngân sách và mục tiêu của bạn. Phân tích tiềm năng khu vực, định giá hợp lý, cảnh báo rủi ro trước khi xuống tiền.</p><button onclick="openGiaAn('Tôi muốn tư vấn mua bán bất động sản')">Hỏi Gia An →</button></div>
+      <div class="svc"><span class="num gold-solid">07</span><h3>Xin cấp phép xây dựng</h3><p>Hướng dẫn hồ sơ, quy trình xin phép, hoàn công vào sổ — tránh rủi ro không được bồi thường khi bị thu hồi đất và mất giá khi bán.</p><button onclick="openGiaAn('Tôi muốn xin cấp phép xây dựng')">Hỏi Gia An →</button></div>
+      <div class="svc"><span class="num gold-solid">08</span><h3>Thiết kế &amp; Sửa chữa nhà</h3><p>Thiết kế mới, cải tạo, nâng tầng theo ngân sách. Dự toán chi phí chi tiết, giới thiệu nhà thầu uy tín, giám sát chất lượng thi công.</p><button onclick="openGiaAn('Tôi muốn tư vấn thiết kế xây dựng, sửa chữa nhà')">Hỏi Gia An →</button></div>
+      <div class="svc"><span class="num gold-solid">09</span><h3>Tài chính &amp; Vay ngân hàng</h3><p>Đối chiếu lịch trả nợ, phát hiện sai lệch gốc – lãi, chọn phương án vay tối ưu cho việc mua nhà, xây nhà.</p><button onclick="openGiaAn('Tôi muốn tư vấn vay ngân hàng mua nhà')">Hỏi Gia An →</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="tinh-lai">
+  <div class="container">
+    <div class="section-head">
+      <div class="rule"></div>
+      <span class="tag gold-solid">Công cụ 01</span>
+      <h2>Tính lãi vay ngân hàng</h2>
+      <p>Bảng kê từng kỳ được cộng dồn trực tiếp, nên <b>Tổng gốc + Tổng lãi = Tổng thanh toán</b> chính xác đến từng đồng. Dùng để đối chiếu với lịch trả nợ ngân hàng gửi bạn.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-grid">
+        <div><label for="loanAmount">Số tiền vay (VNĐ)</label><input type="number" id="loanAmount" value="2000000000" min="0" step="10000000"><div class="hint" id="loanAmountWords">Hai tỷ đồng</div></div>
+        <div><label for="loanRate">Lãi suất (%/năm)</label><input type="number" id="loanRate" value="8.5" min="0" step="0.1"></div>
+        <div><label for="loanTerm">Thời hạn vay (tháng)</label><input type="number" id="loanTerm" value="240" min="1" step="1"><div class="hint">240 tháng = 20 năm</div></div>
+        <div><label for="loanMethod">Phương thức trả nợ</label><select id="loanMethod"><option value="giamdan">Dư nợ giảm dần (gốc chia đều)</option><option value="deu">Trả đều hàng tháng (niên kim)</option></select></div>
+      </div>
+      <button class="btn btn-primary" onclick="calcLoan()">Tính ngay</button>
+      <div id="loanResult" style="display:none">
+        <div class="result-box" style="margin-top:22px">
+          <div class="result-row"><span>Trả tháng đầu</span><span class="v" id="rFirst"></span></div>
+          <div class="result-row"><span>Trả tháng cuối</span><span class="v" id="rLast"></span></div>
+          <div class="result-row"><span>Tổng tiền gốc</span><span class="v" id="rPrincipal"></span></div>
+          <div class="result-row"><span>Tổng tiền lãi</span><span class="v" id="rInterest"></span></div>
+          <div class="result-row total"><span>Tổng thanh toán</span><span class="v" id="rTotal"></span></div>
+        </div>
+        <div class="check-ok" id="rCheck"></div>
+        <details class="sched"><summary>Xem bảng kê trả nợ từng tháng</summary>
+          <div class="sched-wrap"><table><thead><tr><th>Kỳ</th><th>Gốc trả</th><th>Lãi trả</th><th>Tổng kỳ</th><th>Dư nợ còn lại</th></tr></thead><tbody id="schedBody"></tbody></table></div>
+        </details>
+      </div>
+      <p class="note">💡 Nếu bảng kê của ngân hàng có tổng gốc + tổng lãi <b>không khớp</b> tổng thanh toán, chụp lại và gửi Zalo <b>0962 145 185</b> — chuyên gia đối chiếu miễn phí.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gpmb" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <div class="rule"></div>
+      <span class="tag gold-solid">Công cụ 02</span>
+      <h2>Ước tính đền bù giải phóng mặt bằng</h2>
+      <p>Đơn giá đền bù đất = <b>Giá đất theo bảng giá UBND Tỉnh/TP × Hệ số K</b> (K do UBND Thành phố quyết định riêng cho từng dự án). Công trình trên đất tính theo cấp phép, hoàn công và năm xây.</p>
+    </div>
+    <div class="tool-card">
+      <h3 class="sub-h gold-solid" style="margin-top:0">① Đất bị thu hồi</h3>
+      <div class="tool-grid">
+        <div><label for="gArea">Diện tích thu hồi (m²)</label><input type="number" id="gArea" value="100" min="0" step="1"></div>
+        <div><label for="gPrice">Giá đất bảng giá UBND (triệu/m²)</label><input type="number" id="gPrice" value="12" min="0" step="0.1"><div class="hint">Theo năm ban hành quyết định, đúng vị trí (khu vực 1/2/3)</div></div>
+        <div><label for="gK">Hệ số K theo quyết định UBND TP</label><input type="number" id="gK" value="2.5" min="0" step="0.1"><div class="hint">Phải có trong quyết định phê duyệt của dự án</div></div>
+      </div>
+      <h3 class="sub-h gold-solid">② Công trình trên đất</h3>
+      <div class="tool-grid">
+        <div><label for="gFloorArea">Tổng diện tích sàn (m²)</label><input type="number" id="gFloorArea" value="150" min="0" step="1"><div class="hint">Cộng tất cả các tầng</div></div>
+        <div><label for="gBuildPrice">Đơn giá xây mới (triệu/m² sàn)</label><input type="number" id="gBuildPrice" value="6.5" min="0" step="0.1"><div class="hint">Theo suất vốn đầu tư UBND ban hành</div></div>
+        <div><label for="gYear">Năm xây dựng</label><input type="number" id="gYear" value="2010" min="1950" max="2026" step="1"><div class="hint">Khấu hao ~2%/năm, sàn tối thiểu 30%</div></div>
+        <div><label for="gLegal">Tình trạng pháp lý công trình</label><select id="gLegal">
+          <option value="1">Có phép + hoàn công vào sổ (100%)</option>
+          <option value="0.8">Có phép, chưa hoàn công (~80%)</option>
+          <option value="0.6">Không phép, xây trước thông báo thu hồi (~60%)</option>
+          <option value="0">Không phép, xây sau thông báo thu hồi (0%)</option>
+        </select><div class="hint">Tỷ lệ thực tế theo phương án được duyệt</div></div>
+      </div>
+      <h3 class="sub-h gold-solid">③ Hỗ trợ tái định cư &amp; tạm cư</h3>
+      <div class="tool-grid">
+        <div><label for="gPeople">Số nhân khẩu hợp lệ</label><input type="number" id="gPeople" value="4" min="0" step="1"></div>
+        <div><label for="gTamCuMonth">Hỗ trợ tạm cư (triệu/người/tháng)</label><input type="number" id="gTamCuMonth" value="1.5" min="0" step="0.1"></div>
+        <div><label for="gTamCuTime">Thời gian tạm cư (tháng)</label><input type="number" id="gTamCuTime" value="6" min="0" step="1"></div>
+        <div><label for="gMove">Hỗ trợ di chuyển, dọn dỡ (triệu)</label><input type="number" id="gMove" value="10" min="0" step="1"></div>
+      </div>
+      <h3 class="sub-h gold-solid">④ Lãi chậm thanh toán (nếu có)</h3>
+      <div class="tool-grid">
+        <div><label for="gLateMonths">Số tháng chậm thanh toán</label><input type="number" id="gLateMonths" value="0" min="0" step="1"></div>
+        <div><label for="gLateRate">Lãi suất chậm trả (%/năm)</label><input type="number" id="gLateRate" value="5" min="0" step="0.5"></div>
+      </div>
+      <button class="btn btn-primary" onclick="calcGPMB()">Ước tính đền bù</button>
+      <div id="gpmbResult" style="display:none">
+        <div class="result-box" style="margin-top:22px">
+          <div class="result-row"><span>Đơn giá đền bù đất (giá × K)</span><span class="v" id="gUnit"></span></div>
+          <div class="result-row"><span>1. Bồi thường đất</span><span class="v" id="gLand"></span></div>
+          <div class="result-row"><span>2. Bồi thường công trình <small id="gBuildNote"></small></span><span class="v" id="gBuild"></span></div>
+          <div class="result-row"><span>3. Hỗ trợ tạm cư</span><span class="v" id="gTamCu"></span></div>
+          <div class="result-row"><span>4. Hỗ trợ di chuyển, dọn dỡ</span><span class="v" id="gMoveOut"></span></div>
+          <div class="result-row"><span>5. Lãi chậm thanh toán</span><span class="v" id="gLate"></span></div>
+          <div class="result-row total"><span>TỔNG ƯỚC TÍNH</span><span class="v" id="gTotal"></span></div>
+        </div>
+      </div>
+      <p class="note">⚠️ Đây là <b>ước tính tham khảo</b>. Con số chính thức chỉ có trong <b>Quyết định phê duyệt phương án bồi thường</b> của UBND (ví dụ QĐ 547/QĐ-UBND — Vành đai 2,5; QĐ 256/QĐ-UBND — Vành đai 1). Mang quyết định gốc + sổ đỏ + ảnh công trình đến quán, chuyên gia tính chính xác từng mục — miễn phí.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gia-an">
+  <div class="container">
+    <div class="section-head">
+      <div class="rule"></div>
+      <span class="tag gold-solid">Trợ lý của quán</span>
+      <h2>Gia An — người bạn đồng hành, và là chuyên gia đứng cạnh bạn</h2>
+      <p>Gia An lắng nghe câu chuyện của bạn và giải đáp thấu đáo ngay vấn đề bạn đang gặp. Khi thấy bạn thật sự cần người đồng hành, Gia An mới xin số điện thoại để chuyên gia gọi lại — chứ không hỏi vội. Gia An <b>không bịa số liệu</b>: điều gì cần hồ sơ gốc mới trả lời chính xác được, Gia An nói thẳng.</p>
+    </div>
+    <div class="gia-an-wrap">
+      <div class="ga-head">
+        <div class="ga-avatar">GA</div>
+        <div><b>Gia An</b><span>Quy hoạch · Pháp lý · GPMB · Xây dựng</span></div>
+        <div class="ga-status">Trực tuyến</div>
+      </div>
+      <div class="ga-messages" id="gaMessages" aria-live="polite"></div>
+      <div class="ga-actions">
+        <button onclick="quickAsk('Tôi muốn kiểm tra xem thửa đất của tôi có dính quy hoạch không')">🗺️ Check quy hoạch</button>
+        <button onclick="quickAsk('Tôi cần tư vấn luật sư về vấn đề đất đai')">⚖️ Tư vấn luật sư</button>
+        <button onclick="quickAsk('Tôi muốn công chứng và sang tên sổ đỏ')">📜 Sang tên sổ đỏ</button>
+        <button onclick="quickAsk('Tôi muốn được kết nối mua bán nhà đất')">🤝 Kết nối mua bán</button>
+        <button onclick="quickAsk('Nhà tôi nằm trong diện giải phóng mặt bằng, tôi muốn ước tính tiền đền bù')">📐 Đền bù GPMB</button>
+        <button onclick="quickAsk('Tôi muốn sửa chữa, cải tạo nhà')">🛠️ Sửa nhà</button>
+      </div>
+      <div class="ga-input">
+        <textarea id="gaInput" placeholder="Nhập câu hỏi của bạn... (Enter để gửi)" aria-label="Nhập tin nhắn cho Gia An"></textarea>
+        <button id="gaSend" onclick="sendMsg()">Gửi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lien-he" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <div class="rule"></div>
+      <span class="tag gold-solid">Liên hệ</span>
+      <h2>Ghé quán, hoặc nhắn Zalo — đều được</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card"><p>HOTLINE / ZALO CHÍNH</p><div class="big"><a href="https://zalo.me/0962145185" class="gold-text" target="_blank" rel="noopener">0962 145 185</a></div><p>Tiếp nhận khách hàng &amp; báo cáo tư vấn</p></div>
+      <div class="contact-card"><p>HOTLINE 2</p><div class="big"><a href="tel:0988252979" class="gold-text">0988 252 979</a></div><p>Hỗ trợ tư vấn pháp lý</p></div>
+      <div class="contact-card"><p>CHI PHÍ TƯ VẤN</p><div class="big gold-text">Miễn phí 100%</div><p>Minh Bạch · Uy Tín · An Tâm</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div><b class="gold-text">CAFE QUY HOẠCH</b><br>Quy hoạch · Pháp lý · GPMB · Thiết kế xây dựng</div>
+    <div class="motto gold-text">Minh Bạch · Uy Tín · An Tâm</div>
+    <div>Zalo: 0962 145 185 · 0988 252 979<br><button class="admin-link" onclick="openAdmin()">Bảng điều khiển (chủ quán)</button></div>
+  </div>
+</footer>
+
+<button id="chatFab" onclick="openGiaAn()" aria-label="Mở chat với Gia An">💬 Chat với Gia An</button>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal">
+    <h3 class="gold-text" id="modalTitle">Báo cáo cuối ngày</h3>
+    <div class="sub" id="modalSub"></div>
+    <div class="stat-row">
+      <div class="stat"><div class="num gold-text" id="stTotal">0</div><div class="lbl">Khách chat hôm nay</div></div>
+      <div class="stat"><div class="num gold-text" id="stDeep">0</div><div class="lbl">Quan tâm sâu</div></div>
+      <div class="stat"><div class="num gold-text" id="stPhone">0</div><div class="lbl">Để lại SĐT</div></div>
+    </div>
+    <div class="report-text" id="reportText">Đang tổng hợp…</div>
+    <div class="modal-btns">
+      <button class="mb-primary" onclick="sendReportZalo()">Sao chép &amp; mở Zalo</button>
+      <button class="mb-ghost" onclick="rebuildReport()">Soạn lại</button>
+      <button class="mb-close" onclick="closeAdmin()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= CẤU HÌNH ================= */
+const CQH_API_URL = window.CQH_API_URL || null;   // đặt '/.netlify/functions/giaan' nếu đã cài AI thật
+const OWNER_ZALO  = '0962145185';
+const OWNER_PIN   = '1985';
+const HOTLINE     = '0962 145 185';
+
+/* ================= ĐỊNH DẠNG ================= */
+const fmt=n=>Math.round(n).toLocaleString('vi-VN')+' đ';
+const fmtM=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:1})+' triệu';
+function docSoTien(n){if(!n||n<=0)return '';const ty=Math.floor(n/1e9),tr=Math.floor((n%1e9)/1e6);let s='';if(ty>0)s+=ty.toLocaleString('vi-VN')+' tỷ ';if(tr>0)s+=tr.toLocaleString('vi-VN')+' triệu ';return s?s+'đồng':n.toLocaleString('vi-VN')+' đồng';}
+document.getElementById('loanAmount').addEventListener('input',e=>{document.getElementById('loanAmountWords').textContent=docSoTien(+e.target.value)});
+
+/* ================= CÔNG CỤ 1 ================= */
+function calcLoan(){
+  const P=+document.getElementById('loanAmount').value, rate=+document.getElementById('loanRate').value/100/12;
+  const n=Math.max(1,Math.floor(+document.getElementById('loanTerm').value)), method=document.getElementById('loanMethod').value;
+  if(P<=0){alert('Vui lòng nhập số tiền vay hợp lệ.');return;}
+  let rows=[],rem=P,sumP=0,sumI=0;
+  if(method==='giamdan'){const base=Math.floor(P/n);
+    for(let i=1;i<=n;i++){const it=Math.round(rem*rate);const pr=(i===n)?rem:base;rem-=pr;sumP+=pr;sumI+=it;rows.push([i,pr,it,pr+it,rem]);}
+  }else{const pmt=rate>0?P*rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1):P/n;
+    for(let i=1;i<=n;i++){const it=Math.round(rem*rate);let pr=Math.round(pmt)-it;if(i===n||pr>rem)pr=rem;rem-=pr;sumP+=pr;sumI+=it;rows.push([i,pr,it,pr+it,rem]);}}
+  const total=sumP+sumI;
+  document.getElementById('loanResult').style.display='block';
+  document.getElementById('rFirst').textContent=fmt(rows[0][3]);
+  document.getElementById('rLast').textContent=fmt(rows[rows.length-1][3]);
+  document.getElementById('rPrincipal').textContent=fmt(sumP);
+  document.getElementById('rInterest').textContent=fmt(sumI);
+  document.getElementById('rTotal').textContent=fmt(total);
+  document.getElementById('rCheck').textContent='✔ Kiểm tra chéo: '+fmt(sumP)+' (gốc) + '+fmt(sumI)+' (lãi) = '+fmt(total)+' — khớp tuyệt đối.';
+  document.getElementById('schedBody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td>${fmt(r[3])}</td><td>${fmt(r[4])}</td></tr>`).join('');
+}
+
+/* ================= CÔNG CỤ 2 ================= */
+function calcGPMB(){
+  const M=1e6;
+  const area=+gv('gArea'),price=+gv('gPrice')*M,K=+gv('gK'),fArea=+gv('gFloorArea'),bPrice=+gv('gBuildPrice')*M;
+  const year=+gv('gYear'),legal=+gv('gLegal'),people=+gv('gPeople'),tcM=+gv('gTamCuMonth')*M,tcT=+gv('gTamCuTime');
+  const move=+gv('gMove')*M,lateM=+gv('gLateMonths'),lateR=+gv('gLateRate')/100;
+  const unit=price*K, land=area*unit;
+  const age=Math.max(0,new Date().getFullYear()-year), quality=Math.max(0.3,1-age*0.02);
+  const build=fArea*bPrice*quality*legal, tamcu=people*tcM*tcT;
+  const sub=land+build+tamcu+move, late=sub*lateR*lateM/12;
+  document.getElementById('gpmbResult').style.display='block';
+  sv('gUnit',fmtM(unit/M)+'/m²'); sv('gLand',fmt(land));
+  sv('gBuildNote',`(chất lượng còn ${Math.round(quality*100)}% × pháp lý ${Math.round(legal*100)}%)`);
+  sv('gBuild',fmt(build)); sv('gTamCu',fmt(tamcu)); sv('gMoveOut',fmt(move)); sv('gLate',fmt(late)); sv('gTotal',fmt(sub+late));
+}
+function gv(id){return document.getElementById(id).value}
+function sv(id,t){document.getElementById(id).textContent=t}
+
+/* =====================================================================
+   GIA AN — BỘ NÃO HỘI THOẠI TÍCH HỢP (chạy ngay, không cần internet)
+   Nếu có CQH_API_URL (proxy AI thật) sẽ ưu tiên dùng; lỗi thì tự chuyển
+   về bộ não này, khách không bao giờ thấy thông báo lỗi.
+===================================================================== */
+const S = { name:'', topic:'', step:0, slots:{}, phone:'', asked:false, turns:0 };
+
+const T = {
+  quyhoach:{
+    label:'Check quy hoạch',
+    open:`Việc đầu tiên nên làm trước khi xuống tiền, anh/chị làm vậy là rất cẩn thận ạ. 👏
+
+Nói ngắn gọn thì "dính quy hoạch" có mấy dạng khác nhau, và mức độ ảnh hưởng rất khác nhau:
+• <b>Dính chỉ giới đường đỏ</b> — phần đất nằm trong lộ giới mở đường, sẽ bị thu hồi khi làm đường.
+• <b>Đất quy hoạch cây xanh, công cộng, trường học</b> — thường khó xây dựng, khó chuyển mục đích.
+• <b>Nằm trong ranh dự án</b> — bị hạn chế giao dịch, xây dựng.
+• <b>Quy hoạch treo</b> — có trong bản đồ nhưng chưa triển khai, vẫn ở được nhưng khó bán, khó vay.
+
+Để tra được chính xác, mình cần vài thông tin trên sổ đỏ ạ.`,
+    qs:[
+      {k:'thua', q:`Anh/chị cho mình xin <b>số tờ – số thửa</b> và <b>địa chỉ</b> (phường/xã, quận/huyện) ghi trên sổ đỏ nhé?`},
+      {k:'muc', q:`Cảm ơn anh/chị. Thửa này anh/chị đang <b>định mua</b>, hay là <b>đất nhà mình đang ở</b> và muốn kiểm tra lại ạ?`},
+      {k:'nghi', q:`Có ai nói với anh/chị là thửa này dính quy hoạch chưa, hay mình chỉ muốn kiểm tra cho chắc trước khi quyết định?`}
+    ],
+    close:s=>`Mình ghi nhận đầy đủ rồi ạ.
+
+Có một điều mình phải nói thật với anh/chị: <b>mình không dám khẳng định thửa này có dính hay không khi chưa tra hồ sơ gốc</b> — nói bừa là hại anh/chị. Các app tra quy hoạch trên mạng chỉ mang tính tham khảo, sai lệch ranh giới rất nhiều.
+
+Muốn chắc chắn thì chỉ có 2 nguồn đáng tin:
+• Xin <b>trích lục thông tin quy hoạch</b> tại Văn phòng đăng ký đất đai / bộ phận một cửa quận huyện — có văn bản trả lời chính thức.
+• Đối chiếu bản đồ quy hoạch phân khu đã được duyệt tại phòng Quản lý đô thị.
+
+Bên quán có chuyên gia làm việc trực tiếp với hồ sơ này hàng ngày, tra giúp anh/chị <b>miễn phí</b>.`
+  },
+  luatsu:{
+    label:'Tư vấn luật sư',
+    open:`Mình hiểu ạ — dính đến tranh chấp đất đai thì mệt mỏi và lo lắng lắm, nhất là khi liên quan đến người thân hoặc hàng xóm. Anh/chị cứ bình tĩnh, mình cùng gỡ từng bước.
+
+Trước hết có <b>hai mốc thời gian cực kỳ quan trọng</b> mà nhiều người để lỡ mất rồi mới đi hỏi:
+• Khiếu nại quyết định hành chính (thu hồi đất, phương án bồi thường): thường <b>90 ngày</b> kể từ ngày nhận quyết định.
+• Khởi kiện vụ án hành chính: thường <b>1 năm</b>.
+Vậy nên anh/chị giữ nguyên bản mọi quyết định, thông báo, biên bản — đừng để mất và nhớ ghi lại ngày nhận.
+
+Ngoài ra với tranh chấp đất đai, <b>hòa giải tại UBND cấp xã/phường là bước bắt buộc</b> trước khi kiện ra tòa.`,
+    qs:[
+      {k:'loai', q:`Vụ việc của anh/chị thuộc dạng nào ạ: tranh chấp <b>ranh giới/lối đi chung</b>, <b>thừa kế – di sản</b>, <b>hợp đồng đặt cọc/mua bán</b>, hay <b>khiếu nại quyết định thu hồi – bồi thường</b>?`},
+      {k:'gd', q:`Hiện vụ việc đang ở giai đoạn nào rồi ạ — mới phát sinh, đã hòa giải ở phường, hay đã có quyết định/đơn từ gì gửi đi?`},
+      {k:'gt', q:`Anh/chị đang giữ những giấy tờ nào liên quan (sổ đỏ, hợp đồng, biên bản hòa giải, quyết định...)? Cái này quyết định rất nhiều đến hướng xử lý.`}
+    ],
+    close:s=>`Cảm ơn anh/chị đã chia sẻ. Với tình huống này, mình nói thẳng: <b>hướng xử lý đúng hay sai phụ thuộc vào chữ trong giấy tờ gốc</b>, chứ không thể tư vấn chắc chắn qua vài dòng chat được — mình không muốn anh/chị đi sai đường rồi mất quyền lợi.
+
+Việc anh/chị nên làm ngay:
+• Photo/scan toàn bộ giấy tờ, sắp theo thứ tự thời gian.
+• Ghi lại mốc ngày nhận từng văn bản (để tính thời hiệu).
+• Chưa ký thêm bất cứ giấy tờ gì khi chưa hỏi luật sư.
+
+Luật sư cộng tác của quán sẽ xem hồ sơ và cho anh/chị hướng đi cụ thể — <b>buổi tư vấn đầu miễn phí</b>.`
+  },
+  sangten:{
+    label:'Công chứng · sang tên sổ đỏ',
+    open:`Việc này quán làm thường xuyên nên anh/chị yên tâm ạ. Quy trình đầy đủ gồm <b>4 bước</b>:
+
+<b>1.</b> Công chứng hợp đồng (mua bán / tặng cho / thừa kế) tại tổ chức công chứng <b>nơi có đất</b>.
+<b>2.</b> Kê khai thuế thu nhập cá nhân và lệ phí trước bạ tại chi cục thuế.
+<b>3.</b> Nộp hồ sơ đăng ký biến động tại Văn phòng đăng ký đất đai / bộ phận một cửa.
+<b>4.</b> Nhận sổ đã sang tên.
+
+Giấy tờ cần chuẩn bị: sổ đỏ bản gốc, CCCD và giấy tờ hôn nhân của cả hai bên, hợp đồng công chứng, tờ khai thuế.
+
+Về chi phí, mình <b>không nêu con số bừa</b> vì thuế và lệ phí tính theo giá trị hợp đồng và quy định hiện hành — nói sai là anh/chị dự trù sai tiền.`,
+    qs:[
+      {k:'hinhthuc', q:`Trường hợp của anh/chị là <b>mua bán</b>, <b>tặng cho</b> hay <b>thừa kế</b> ạ? Vì mỗi loại thủ tục và thuế khác nhau khá nhiều.`},
+      {k:'so', q:`Sổ đỏ hiện đứng tên ai, và <b>có đang thế chấp ngân hàng</b> hay có tranh chấp gì không ạ?`},
+      {k:'tt', q:`Hai bên đã thống nhất xong giá và đặt cọc chưa, hay còn đang thương lượng ạ?`}
+    ],
+    close:s=>`Rõ rồi ạ. Có mấy điểm mình muốn dặn trước để anh/chị không bị vướng:
+• Nếu sổ <b>đang thế chấp</b>, phải giải chấp xong mới công chứng chuyển nhượng được.
+• Nếu người đứng tên đã kết hôn, thường cần <b>chữ ký của cả vợ và chồng</b>.
+• Hợp đồng đặt cọc nên công chứng, đừng viết tay suông — mất cọc là chuyện rất hay xảy ra.
+• Tuyệt đối tránh mua bán giấy tay, đất chưa có sổ.
+
+Bên quán hỗ trợ trọn gói từ công chứng đến khi cầm sổ mới đứng tên anh/chị, báo rõ từng khoản chi phí và thời gian trước khi làm.`
+  },
+  ketnoi:{
+    label:'Kết nối mua bán',
+    open:`Rất vui được hỗ trợ anh/chị ạ. Điểm khác của quán là <b>kết nối trực tiếp người mua với người bán</b> — nhà đất trong mạng lưới đều đã được kiểm tra quy hoạch và pháp lý trước, không thổi giá, không lòng vòng qua nhiều tầng môi giới.`,
+    qs:[
+      {k:'vaitro', q:`Anh/chị đang <b>cần mua</b> hay <b>muốn bán</b> ạ?`},
+      {k:'ct', q:`Anh/chị cho mình biết <b>khu vực</b> và <b>tầm giá</b> mong muốn nhé? Nếu là bán thì cho mình xin diện tích, số tầng và tình trạng sổ ạ.`},
+      {k:'mucdich', q:`Anh/chị mua để <b>ở</b> hay để <b>đầu tư</b>? Và khoảng bao lâu nữa thì anh/chị muốn chốt được ạ?`}
+    ],
+    close:s=>`Mình nắm được rồi ạ. Mình sẽ chuyển thông tin này cho bộ phận kết nối để rà trong danh sách của quán và các mối quen.
+
+Dặn nhỏ anh/chị mấy điều trước khi đặt cọc bất kỳ căn nào:
+• Kiểm tra quy hoạch trước — quán làm miễn phí.
+• Kiểm tra sổ có <b>đang thế chấp</b> hoặc <b>tranh chấp</b> không.
+• Xem nhà có <b>hoàn công</b> chưa (nhà xây không phép sẽ bị trừ giá và thiệt khi thu hồi đất).
+• Hợp đồng đặt cọc nên công chứng.`
+  },
+  gpmb:{
+    label:'Đền bù GPMB',
+    open:`Mình rất hiểu tâm trạng của anh/chị lúc này — nhà đang yên ổn tự nhiên nằm trong diện thu hồi, ai cũng lo. Mình sẽ giải thích rõ để anh/chị biết tiền đền bù của mình được tính ra sao, khỏi bị thiệt.
+
+Tổng tiền đền bù gồm <b>5 phần</b>:
+<b>1. Tiền đất</b> = Diện tích × (Giá đất theo bảng giá UBND × <b>Hệ số K</b>)
+<b>2. Công trình trên đất</b> = Diện tích sàn × đơn giá xây mới × chất lượng còn lại × tình trạng pháp lý
+<b>3. Hỗ trợ tái định cư / tạm cư</b> — theo nhân khẩu hợp lệ
+<b>4. Cây cối, vật kiến trúc khác</b>
+<b>5. Lãi chậm thanh toán</b> — nếu nhà nước trả chậm
+
+Điều quan trọng nhất: <b>Hệ số K do UBND Thành phố quyết định riêng cho từng dự án</b>, nằm trong quyết định phê duyệt phương án bồi thường. Không ai được tự đặt ra con số này.`,
+    qs:[
+      {k:'duan', q:`Nhà anh/chị thuộc dự án nào ạ (ví dụ Vành đai 1, Vành đai 2,5, đường nội đô...)? Và đã nhận được <b>thông báo thu hồi đất</b> hay <b>quyết định phê duyệt phương án bồi thường</b> chưa?`},
+      {k:'dt', q:`Anh/chị cho mình biết <b>diện tích bị thu hồi</b> khoảng bao nhiêu m², và nhà mình <b>mấy tầng</b>, <b>xây năm nào</b> ạ?`},
+      {k:'phaply', q:`Phần nhà đó <b>có giấy phép xây dựng</b> và <b>đã hoàn công vào sổ</b> chưa ạ? Đây là yếu tố ảnh hưởng lớn nhất đến tiền bồi thường công trình.`},
+      {k:'thacmac', q:`Anh/chị đang băn khoăn nhất điều gì — <b>số tiền có đúng không</b>, <b>bị trả chậm</b>, hay <b>chỗ tái định cư</b> ạ?`}
+    ],
+    close:s=>`Cảm ơn anh/chị đã chia sẻ chi tiết. Mình tóm lại mấy điểm quan trọng cho trường hợp của anh/chị:
+
+• Nhà <b>có phép + đã hoàn công</b> được bồi thường mức cao nhất. Nhà <b>không phép nhưng xây trước ngày có thông báo thu hồi</b> thường vẫn được <b>hỗ trợ một phần</b> — nhiều người không biết nên tự bỏ quyền lợi này. Xây <b>sau</b> thông báo thu hồi thì không được bồi thường.
+• Anh/chị nên đối chiếu kỹ <b>biên bản kiểm đếm</b>: thiếu một tầng, thiếu cái sân, thiếu cây cối là mất tiền thật.
+• Nếu bị <b>trả chậm</b>, anh/chị có quyền yêu cầu tính lãi chậm thanh toán.
+
+Anh/chị có thể dùng ngay <b>công cụ Ước tính đền bù GPMB</b> trên trang này để ra con số tham khảo. Nhưng để tính đúng, chuyên gia cần xem <b>quyết định phê duyệt phương án</b> (để lấy hệ số K), <b>sổ đỏ</b> và <b>ảnh công trình</b>.`
+  },
+  muaban:{
+    label:'Mua · bán · đầu tư BĐS',
+    open:`Mua nhà là việc lớn cả đời, anh/chị cẩn thận là đúng ạ. Mình sẽ giúp anh/chị nhìn rõ trước khi xuống tiền.`,
+    qs:[
+      {k:'mucdich', q:`Anh/chị mua để <b>ở lâu dài</b> hay để <b>đầu tư sinh lời</b> ạ? Hai hướng này cách chọn khác nhau khá nhiều.`},
+      {k:'kv', q:`Anh/chị đang nhắm <b>khu vực nào</b>, và <b>ngân sách</b> khoảng bao nhiêu ạ?`},
+      {k:'tc', q:`Tiền anh/chị đã có sẵn hay dự tính <b>vay ngân hàng</b> một phần? Nếu có vay, trang này có công cụ tính lãi để anh/chị xem trước khả năng trả nợ.`}
+    ],
+    close:s=>`Mình ghi nhận rồi ạ. Ba điều mình luôn dặn khách trước khi đặt cọc:
+• <b>Kiểm tra quy hoạch</b> thửa đất — quán tra miễn phí, đừng bỏ qua bước này.
+• Kiểm tra sổ có đang <b>thế chấp</b>, <b>tranh chấp</b>, hay <b>đồng sở hữu</b> không.
+• Xem nhà đã <b>hoàn công</b> chưa, và giá đang cao hay thấp so với mặt bằng khu vực.
+
+Bên quán có cả danh sách nhà đất đã lọc pháp lý sẵn, chuyên gia sẽ tư vấn cụ thể theo đúng ngân sách của anh/chị.`
+  },
+  capphep:{
+    label:'Cấp phép xây dựng',
+    open:`Mình hỗ trợ anh/chị ạ. Hồ sơ xin phép xây dựng cơ bản gồm: đơn đề nghị cấp phép, bản sao sổ đỏ, và bộ bản vẽ thiết kế theo quy định.
+
+Một điều rất quan trọng mà nhiều người bỏ qua: <b>xây xong phải làm hoàn công để cập nhật vào sổ đỏ</b>. Nhà không hoàn công thì khi bán bị ép giá, khi vay ngân hàng khó định giá, và đặc biệt <b>khi bị thu hồi đất thì phần công trình có thể không được bồi thường đầy đủ</b>.`,
+    qs:[
+      {k:'loai', q:`Anh/chị định <b>xây mới</b>, <b>cải tạo</b> hay <b>nâng tầng</b> ạ?`},
+      {k:'dd', q:`Nhà ở địa chỉ nào (quận/huyện) và <b>diện tích đất</b> khoảng bao nhiêu m² ạ?`},
+      {k:'so', q:`Đất đã có <b>sổ đỏ</b> chưa, và có nằm trong khu vực nào bị hạn chế xây dựng không ạ?`}
+    ],
+    close:s=>`Rõ rồi ạ. Lưu ý thêm: cải tạo mà <b>thay đổi kết cấu chịu lực</b> hoặc <b>nâng tầng</b> đều phải xin phép, không phải cứ sửa trong nhà là được tự làm. Xây sai phép bị phạt và buộc tháo dỡ thì thiệt hại rất lớn.
+
+Chuyên gia của quán sẽ xem hiện trạng và hướng dẫn anh/chị làm hồ sơ đúng ngay từ đầu, tránh phải bổ sung nhiều lần.`
+  },
+  suanha:{
+    label:'Thiết kế · sửa chữa nhà',
+    open:`Mình rất thích những dự định kiểu này ạ 😊 Sửa nhà làm không khí gia đình khác hẳn. Để tư vấn sát nhất, mình hỏi anh/chị vài điều nhé.`,
+    qs:[
+      {k:'loai', q:`Anh/chị định <b>xây mới hoàn toàn</b>, <b>cải tạo lại</b>, hay <b>nâng thêm tầng</b> ạ?`},
+      {k:'dt', q:`Nhà mình <b>diện tích bao nhiêu</b>, <b>mấy tầng</b>, và xây từ khoảng năm nào rồi ạ?`},
+      {k:'ns', q:`Anh/chị dự trù <b>ngân sách</b> khoảng bao nhiêu, và mong muốn <b>phong cách</b> thế nào (hiện đại, tân cổ điển, tối giản...)?`},
+      {k:'tg', q:`Anh/chị muốn bắt đầu vào khoảng thời gian nào ạ?`}
+    ],
+    close:s=>`Cảm ơn anh/chị. Vài điều mình muốn lưu ý trước:
+• Nhà cũ trên 15–20 năm nên <b>kiểm tra kết cấu móng, cột</b> trước khi tính chuyện nâng tầng — đây là khoản dễ phát sinh chi phí nhất.
+• Cải tạo thay đổi kết cấu hoặc nâng tầng <b>phải xin phép</b>.
+• Nên có <b>dự toán chi tiết theo hạng mục</b> và hợp đồng rõ ràng với nhà thầu, tránh phát sinh vô tội vạ giữa chừng.
+• Xong việc nhớ <b>hoàn công</b> để cập nhật vào sổ.
+
+Bên quán có kiến trúc sư và nhà thầu quen làm nhiều năm, sẽ khảo sát và lên dự toán cụ thể cho anh/chị.`
+  },
+  vay:{
+    label:'Vay ngân hàng',
+    open:`Mình hỗ trợ anh/chị ạ. Có <b>2 cách tính lãi</b> phổ biến, khác nhau rất nhiều về tổng tiền phải trả:
+
+• <b>Dư nợ giảm dần</b>: gốc chia đều, lãi tính trên dư nợ còn lại → tháng đầu trả nhiều, sau nhẹ dần. Tổng lãi thường thấp hơn.
+• <b>Trả đều (niên kim)</b>: mỗi tháng trả một số cố định, dễ tính toán chi tiêu nhưng tổng lãi thường cao hơn.
+
+Anh/chị có thể dùng ngay <b>công cụ Tính lãi vay</b> trên trang này — nó cho ra bảng kê từng tháng và đảm bảo tổng gốc + tổng lãi khớp tuyệt đối với tổng thanh toán.`,
+    qs:[
+      {k:'sotien', q:`Anh/chị dự tính vay khoảng <b>bao nhiêu</b> và trong <b>bao nhiêu năm</b> ạ?`},
+      {k:'thunhap', q:`Thu nhập hàng tháng của gia đình khoảng bao nhiêu ạ? Mình hỏi để ước lượng mức trả nợ an toàn — thường không nên vượt quá 40% thu nhập.`},
+      {k:'vandé', q:`Anh/chị đang cần <b>chọn ngân hàng và phương án vay</b>, hay đang muốn <b>đối chiếu lại bảng kê ngân hàng đã gửi</b> vì thấy có gì đó chưa đúng ạ?`}
+    ],
+    close:s=>`Rõ rồi ạ. Mình lưu ý anh/chị: nhiều bảng kê có <b>lãi suất ưu đãi năm đầu</b> rồi sau đó thả nổi theo công thức "lãi suất cơ sở + biên độ" — con số sau ưu đãi mới là con số anh/chị sống chung lâu dài, phải hỏi rõ ngay từ đầu.
+
+Nếu bảng kê ngân hàng gửi mà <b>tổng gốc + tổng lãi không khớp tổng thanh toán</b>, anh/chị chụp lại gửi cho quán, chuyên gia đối chiếu miễn phí.`
+  }
+};
+
+const KW = [
+  ['quyhoach',['quy hoạch','quyhoach','dính quy','lộ giới','chỉ giới','giải tỏa hành lang','kiểm tra đất','tra cứu']],
+  ['gpmb',['giải phóng mặt bằng','gpmb','đền bù','bồi thường','thu hồi đất','tái định cư','hệ số k','vành đai','kiểm đếm']],
+  ['luatsu',['luật sư','luat su','tranh chấp','kiện','khiếu nại','thừa kế','di chúc','lấn chiếm','đòi đất','hòa giải']],
+  ['sangten',['sang tên','công chứng','sổ đỏ','sang ten','chuyển nhượng','thuế trước bạ','trước bạ','tặng cho','biến động']],
+  ['ketnoi',['kết nối','môi giới','cần bán','cần mua','ký gửi','tìm khách','giới thiệu nhà']],
+  ['vay',['vay','lãi suất','ngân hàng','trả góp','tín dụng','dư nợ','niên kim']],
+  ['capphep',['cấp phép','giấy phép xây','xin phép','hoàn công','phép xây dựng']],
+  ['suanha',['sửa nhà','sửa chữa','cải tạo','thiết kế','nâng tầng','xây nhà','kiến trúc','nội thất','dự toán']],
+  ['muaban',['mua nhà','bán nhà','mua đất','bán đất','đầu tư','bất động sản','bđs','mua bán']]
+];
+function detect(t){
+  const s=t.toLowerCase();
+  for(const [k,ws] of KW) if(ws.some(w=>s.includes(w))) return k;
+  return '';
+}
+function catchName(t){
+  const s=t.trim();
+  let m=s.match(/(?:tôi là|mình là|tên (?:tôi|mình) là|gọi (?:tôi|mình) là|em là|anh là|chị là)\s+([A-Za-zÀ-ỹ\s]{2,28})/i);
+  if(m) return clean(m[1]);
+  if(/^[A-Za-zÀ-ỹ\s]{2,24}$/.test(s) && s.split(/\s+/).length<=4 && !detect(s)) return clean(s);
+  return '';
+}
+function clean(n){return n.trim().replace(/\s+/g,' ').split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ');}
+function catchPhone(t){const m=t.replace(/[.\-\s]/g,'').match(/(0|\+84)\d{8,10}/);return m?m[0]:'';}
+const you=()=>S.name?('anh/chị '+S.name):'anh/chị';
+
+function brain(text){
+  S.turns++;
+  const low=text.toLowerCase();
+
+  // Bắt số điện thoại
+  const ph=catchPhone(text);
+  if(ph && !S.phone){
+    S.phone=ph;
+    return `Mình đã ghi lại số <b>${ph}</b> rồi ạ. Mình xác nhận lại giúp ${you()}: số này đúng chưa ạ?
+
+Mình chuyển ngay hồ sơ sang chuyên gia phụ trách <b>${T[S.topic]?T[S.topic].label:'lĩnh vực này'}</b>. Chuyên gia sẽ gọi lại cho ${you()} <b>trong vòng 2 giờ</b> (nếu ngoài giờ làm việc thì đầu giờ sáng hôm sau ạ). Thông tin của ${you()} được bảo mật tuyệt đối và <b>tư vấn hoàn toàn miễn phí</b>.
+
+Trong lúc chờ, ${you()} có thể nhắn thêm bất cứ điều gì băn khoăn, mình vẫn ở đây ạ. ☕`;
+  }
+
+  // Bắt tên
+  if(!S.name){
+    const nm=catchName(text);
+    if(nm){
+      S.name=nm;
+      const tp=detect(text)||S.topic;
+      if(tp){S.topic=tp;S.step=0;return `Dạ vâng, chào ${you()}! 😊 Rất vui được đồng hành cùng ${you()} hôm nay.\n\n`+startTopic(tp);}
+      return `Dạ vâng, chào ${you()}! 😊 Rất vui được làm quen.\n\nHôm nay ${you()} đang quan tâm chuyện gì ạ — kiểm tra quy hoạch, đền bù giải phóng mặt bằng, sang tên sổ đỏ, mua bán nhà đất, hay xây sửa nhà? ${you()} cứ kể tự nhiên, mình nghe ạ.`;
+    }
+  }
+
+  // Cảm ơn / chào tạm biệt
+  if(/(cảm ơn|cám ơn|thanks|thank)/.test(low) && S.turns>1){
+    return `Dạ không có gì đâu ạ, ${you()} khách sáo quá! 😊 Đây là việc mình vui khi được giúp.
+
+Có bất cứ điều gì băn khoăn về nhà đất, ${you()} cứ quay lại nhắn mình bất cứ lúc nào, hoặc ghé quán ngồi uống ly cà phê rồi trao đổi trực tiếp cho thoải mái. Hotline/Zalo của quán: <b>${HOTLINE}</b>.
+
+Chúc ${you()} mọi việc suôn sẻ ạ! ☕`;
+  }
+
+  // Nhận diện chủ đề mới
+  const tp=detect(text);
+  if(tp && tp!==S.topic){ S.topic=tp; S.step=0; return startTopic(tp); }
+
+  // Đang trong luồng chủ đề
+  if(S.topic && T[S.topic]){
+    const t=T[S.topic];
+    const cur=t.qs[S.step-1];
+    if(cur) S.slots[cur.k]=text;
+    if(S.step < t.qs.length){
+      const q=t.qs[S.step]; S.step++;
+      return ack(text)+q.q;
+    }
+    // Hết câu hỏi → chốt + xin SĐT
+    if(!S.asked){
+      S.asked=true;
+      return t.close(S.slots)+`\n\n———\nĐến đây thì mình đã hiểu tương đối rõ trường hợp của ${you()} rồi ạ. Để chuyên gia xem hồ sơ cụ thể và tư vấn chính xác, ${you()} <b>để lại số điện thoại (Zalo)</b> giúp mình nhé? Chuyên gia phụ trách sẽ gọi lại trong vòng 2 giờ, hoàn toàn miễn phí và không làm phiền ${you()} ạ.`;
+    }
+    return `Mình vẫn nghe ${you()} đây ạ. ${you()} cứ chia sẻ thêm chi tiết, càng cụ thể mình càng tư vấn sát.
+
+Còn nếu ${you()} muốn được hỗ trợ nhanh hơn, để lại <b>số điện thoại</b> giúp mình, hoặc nhắn thẳng Zalo <b>${HOTLINE}</b> — chuyên gia của quán trực từ 8h đến 21h hàng ngày ạ.`;
+  }
+
+  // Chào hỏi
+  if(/(chào|xin chào|hello|hi|alo)/.test(low) && S.turns<=2){
+    return `Dạ em chào ${you()} ạ! 😊 Mình là Gia An.
+
+${you()} cho mình xin cái tên để tiện xưng hô nhé? Và hôm nay điều gì đang khiến ${you()} bận tâm — chuyện quy hoạch, đền bù, sổ đỏ hay xây sửa nhà ạ?`;
+  }
+
+  // Không rõ chủ đề
+  return `Mình chưa nắm rõ ý ${you()} lắm, ${you()} nói rõ thêm giúp mình được không ạ?
+
+Bên quán đang hỗ trợ những việc này, ${you()} thấy gần với trường hợp của mình nhất là mục nào ạ:
+🗺️ Kiểm tra thửa đất có dính quy hoạch không
+📐 Tính tiền đền bù giải phóng mặt bằng
+⚖️ Tranh chấp, thừa kế, khiếu nại — cần luật sư
+📜 Công chứng, sang tên sổ đỏ
+🤝 Kết nối mua bán nhà đất
+🛠️ Xin phép xây dựng, thiết kế – sửa chữa nhà
+💰 Vay ngân hàng
+
+${you()} cứ kể tự nhiên như đang ngồi nói chuyện ở quán vậy ạ. ☕`;
+}
+function startTopic(k){
+  const t=T[k]; S.step=1; S.slots={}; S.asked=false;
+  return t.open+`\n\n${t.qs[0].q}`;
+}
+const ACKS=['Dạ, mình ghi nhận rồi ạ. ','Cảm ơn ','Mình hiểu rồi ạ. ','Vâng ạ. '];
+function ack(prev){
+  const a=ACKS[Math.floor(Math.random()*ACKS.length)];
+  return a==='Cảm ơn '? `Cảm ơn ${you()} đã chia sẻ. ` : a;
+}
+
+/* ============ KHUNG CHAT ============ */
+const gaMessages=document.getElementById('gaMessages');
+const gaInput=document.getElementById('gaInput');
+const gaSendBtn=document.getElementById('gaSend');
+let gaHistory=[];
+
+function addMsg(role,html){
+  const d=document.createElement('div');
+  d.className='msg '+(role==='user'?'user':'ga');
+  if(role==='user') d.textContent=html; else d.innerHTML=html;
+  gaMessages.appendChild(d); gaMessages.scrollTop=gaMessages.scrollHeight; return d;
+}
+const GREET=`Xin chào! 👋 Mình là <b>Gia An</b> — người đồng hành cùng anh/chị ở Cafe Quy Hoạch.
+
+Chuyện nhà đất vốn nhiều thứ rối: tra quy hoạch, đền bù giải phóng mặt bằng, sang tên sổ đỏ, tranh chấp cần luật sư, hay xây sửa nhà... Anh/chị cứ kể tự nhiên như ngồi nói chuyện ở quán, mình nghe và gỡ dần từng việc ạ. ☕
+
+Mình có thể gọi anh/chị là gì cho thân mật ạ?`;
+addMsg('ga',GREET);
+gaHistory.push({role:'assistant',content:GREET.replace(/<[^>]+>/g,'')});
+
+async function respond(text){
+  const typing=addMsg('ga','Gia An đang soạn câu trả lời…'); typing.classList.add('typing');
+  gaSendBtn.disabled=true;
+  let reply='';
+  if(CQH_API_URL){
+    try{
+      const res=await fetch(CQH_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:gaHistory})});
+      const data=await res.json();
+      reply=(data.content||[]).map(b=>b.type==='text'?b.text:'').join('\n').trim();
+    }catch(e){ reply=''; }
+  }
+  if(!reply) reply=brain(text);          // luôn có câu trả lời
+  await new Promise(r=>setTimeout(r,420+Math.random()*380));
+  typing.remove(); addMsg('ga',reply);
+  gaHistory.push({role:'assistant',content:reply.replace(/<[^>]+>/g,'')});
+  logTurn('assistant',reply.replace(/<[^>]+>/g,''));
+  gaSendBtn.disabled=false; gaInput.focus();
+}
+function sendMsg(){
+  const t=gaInput.value.trim(); if(!t) return;
+  gaInput.value=''; addMsg('user',t);
+  gaHistory.push({role:'user',content:t}); logTurn('user',t); respond(t);
+}
+gaInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}});
+function quickAsk(t){ addMsg('user',t); gaHistory.push({role:'user',content:t}); logTurn('user',t); respond(t); }
+function openGiaAn(preset){
+  document.getElementById('gia-an').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{preset?quickAsk(preset):gaInput.focus()},500);
+}
+
+/* ============ NHẬT KÝ + BÁO CÁO 20:00 ============ */
+const TODAY=()=>new Date().toLocaleDateString('sv-SE');
+let SID='S'+Date.now();
+function loadLog(){try{return JSON.parse(localStorage.getItem('cqh_log')||'{}')}catch(e){return{}}}
+function saveLog(l){try{localStorage.setItem('cqh_log',JSON.stringify(l))}catch(e){}}
+function logTurn(role,text){
+  try{
+    const log=loadLog(),d=TODAY(); log[d]=log[d]||[];
+    let s=log[d].find(x=>x.id===SID);
+    if(!s){s={id:SID,start:new Date().toLocaleTimeString('vi-VN'),name:'',topic:'',phone:'',msgs:[],userTurns:0,deep:false};log[d].push(s);}
+    s.msgs.push({r:role,t:text});
+    if(role==='user'){s.userTurns++; const p=catchPhone(text); if(p)s.phone=p;}
+    s.name=S.name; s.topic=T[S.topic]?T[S.topic].label:'';
+    s.deep=!!s.phone||s.userTurns>=4;
+    s.last=new Date().toLocaleTimeString('vi-VN');
+    saveLog(log);
+  }catch(e){}
+}
+function buildReport(){
+  const log=loadLog(),d=TODAY(),ss=log[d]||[];
+  document.getElementById('stTotal').textContent=ss.length;
+  document.getElementById('stDeep').textContent=ss.filter(s=>s.deep).length;
+  document.getElementById('stPhone').textContent=ss.filter(s=>s.phone).length;
+  if(!ss.length) return '';
+  const deep=ss.filter(s=>s.deep), light=ss.filter(s=>!s.deep);
+  const byTopic={}; ss.forEach(s=>{const k=s.topic||'Chưa xác định';byTopic[k]=(byTopic[k]||0)+1});
+  let r=`📊 BÁO CÁO CUỐI NGÀY — CAFE QUY HOẠCH\n🗓️ ${d} · ⏰ 20:00\n\n`;
+  r+=`TỔNG QUAN\n• Tổng khách trò chuyện: ${ss.length}\n• Khách quan tâm sâu: ${deep.length}\n• Khách để lại SĐT: ${ss.filter(s=>s.phone).length}\n\n`;
+  r+=`THEO LĨNH VỰC\n`+Object.entries(byTopic).map(([k,v])=>`• ${k}: ${v} khách`).join('\n')+`\n\n`;
+  if(deep.length){
+    r+=`⭐ KHÁCH QUAN TÂM SÂU — CẦN GỌI LẠI\n`;
+    deep.forEach((s,i)=>{
+      const f=(s.msgs.find(m=>m.r==='user')||{}).t||'(chưa rõ)';
+      r+=`\n${i+1}. ${s.name||'(chưa rõ tên)'} — ${s.phone?('📱 '+s.phone):'⚠️ chưa để lại SĐT'}\n`;
+      r+=`   Lĩnh vực: ${s.topic||'(chưa rõ)'}\n`;
+      r+=`   Nhu cầu: ${f.slice(0,150)}\n`;
+      r+=`   Trao đổi: ${s.userTurns} lượt · ${s.start}–${s.last}\n`;
+      r+=`   ➜ Ưu tiên: ${s.phone?'CAO — gọi lại ngay':'Trung bình — chưa có số liên hệ'}\n`;
+    });
+    r+='\n';
+  }
+  if(light.length){
+    r+=`KHÁCH GHÉ QUA\n`;
+    light.forEach((s,i)=>{
+      const f=(s.msgs.find(m=>m.r==='user')||{}).t||'(chỉ xem)';
+      r+=`• ${s.start} — ${s.topic||'chưa rõ'} — ${f.slice(0,70)}\n`;
+    });
+    r+='\n';
+  }
+  const noPhone=deep.filter(s=>!s.phone).length;
+  r+=`➜ GỢI Ý HÀNH ĐỘNG\n`;
+  r+=ss.filter(s=>s.phone).length? `• Gọi lại ${ss.filter(s=>s.phone).length} khách đã để số, ưu tiên trong sáng mai.\n`:'';
+  r+=noPhone? `• Có ${noPhone} khách quan tâm sâu nhưng chưa để lại SĐT — cân nhắc đẩy thêm ưu đãi tư vấn tại quán.\n`:'';
+  r+=`• Lĩnh vực được hỏi nhiều nhất hôm nay: ${Object.entries(byTopic).sort((a,b)=>b[1]-a[1])[0][0]}.\n`;
+  return r;
+}
+let currentReport='';
+async function rebuildReport(){
+  const rt=document.getElementById('reportText'); rt.textContent='Đang tổng hợp…';
+  currentReport=buildReport();
+  rt.textContent=currentReport||'Hôm nay chưa có lượt chat nào.';
+  if(currentReport){try{await navigator.clipboard.writeText(currentReport)}catch(e){}}
+}
+async function sendReportZalo(){
+  if(!currentReport) await rebuildReport();
+  if(!currentReport){alert('Chưa có dữ liệu để gửi.');return;}
+  try{await navigator.clipboard.writeText(currentReport)}catch(e){}
+  alert('Đã sao chép báo cáo. Zalo sẽ mở ra — bạn dán (Ctrl/⌘+V) vào khung chat và gửi.');
+  window.open('https://zalo.me/'+OWNER_ZALO,'_blank');
+}
+function openAdmin(){
+  const pin=prompt('Nhập mã PIN chủ quán để xem báo cáo:');
+  if(pin===null)return; if(pin!==OWNER_PIN){alert('Mã PIN không đúng.');return;}
+  document.getElementById('modalTitle').textContent='Báo cáo cuối ngày';
+  document.getElementById('modalSub').textContent='Tổng hợp khách đã trò chuyện với Gia An hôm nay.';
+  document.getElementById('modalBack').classList.add('show'); rebuildReport();
+}
+function closeAdmin(){document.getElementById('modalBack').classList.remove('show')}
+document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeAdmin()});
+function check8pm(){
+  try{
+    const now=new Date(),d=TODAY();
+    if(now.getHours()===20&&now.getMinutes()<10&&!localStorage.getItem('cqh_rep_'+d)){
+      const log=loadLog();
+      if(log[d]&&log[d].length){
+        localStorage.setItem('cqh_rep_'+d,'1');
+        document.getElementById('modalTitle').textContent='Báo cáo cuối ngày (tự động 20:00)';
+        document.getElementById('modalSub').textContent='Gia An đã tổng kết ngày làm việc. Bấm để gửi về Zalo của bạn.';
+        document.getElementById('modalBack').classList.add('show'); rebuildReport();
+      }
+    }
+  }catch(e){}
+}
+setInterval(check8pm,60000); check8pm();
+</script>
+</body>
+</html>
